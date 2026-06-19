@@ -70,8 +70,6 @@ import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Scaffold
 import com.tecsup.fintrack.ui.theme.DividerColor
 
-
-────────────────────────────────────────────────────────────────────────
 private data class SaldoUiState(
     val backgroundColor: Color,
     val borderColor: Color,

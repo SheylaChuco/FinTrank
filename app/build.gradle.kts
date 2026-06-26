@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -41,6 +42,8 @@ android {
 }
 
 dependencies {
+    // Coroutines para Firebase (convierte Tasks en suspend functions)
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
     // Room (persistencia local)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
@@ -55,6 +58,12 @@ dependencies {
     // Retrofit (consumo de API)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
+
+    // Firebase (BOM gestiona las versiones de todas las libs)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.messaging)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

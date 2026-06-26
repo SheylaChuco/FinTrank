@@ -2,18 +2,19 @@ package com.tecsup.fintrack.data.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-
+import androidx.annotation.Keep
+@Keep
 @Entity(tableName = "movimientos")
 data class Movimiento(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val titulo: String,
-    val monto: Double,
-    val tipo: String,            // "INGRESO" o "GASTO"
-    val categoria: String,
+    val titulo: String = "",
+    val monto: Double = 0.0,
+    val tipo: String = "",
+    val categoria: String = "",
     val descripcion: String = "",
-    val fecha: String,           // formato dd/MM/aaaa
-    val uid: String = ""         // se usará recién en la Parte 2 (Firebase Auth)
+    val fecha: String = "",
+    val uid: String = ""
 )
 
 object TipoMovimiento {

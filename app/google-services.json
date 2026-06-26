@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "247555689272",
+    "project_id": "fintrack-2600c",
+    "storage_bucket": "fintrack-2600c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:247555689272:android:9be0bc6dfc157087be0fcd",
+        "android_client_info": {
+          "package_name": "com.tecsup.fintrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyaqj4k5OszWuktXSaCGh23MstIZLqHcM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

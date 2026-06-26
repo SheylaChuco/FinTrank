@@ -27,6 +27,8 @@ import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,7 +69,9 @@ import com.tecsup.fintrack.ui.theme.SaldoCardBg
 import com.tecsup.fintrack.ui.theme.SaldoCardBorder
 import com.tecsup.fintrack.ui.theme.TextSecondary
 import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
+import com.google.firebase.auth.FirebaseAuth
 import com.tecsup.fintrack.ui.theme.DividerColor
 
 private data class SaldoUiState(
@@ -82,7 +86,8 @@ fun HomeScreen(
     onNuevoGasto: () -> Unit,
     onNuevoIngreso: () -> Unit,
     onEditarMovimiento: (Int, String) -> Unit,
-    onVerTipoCambio: () -> Unit
+    onVerTipoCambio: () -> Unit,
+    onCerrarSesion: () -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -146,7 +151,7 @@ fun HomeScreen(
 
 
             // ── Header fijo ──────────────────────────────────────────────
-            FinTrackTopBar()
+            FinTrackTopBar(onCerrarSesion = onCerrarSesion)
 
 
             // ── Sección estática ─────────────────────────────────────────
@@ -213,7 +218,9 @@ fun HomeScreen(
 
 // ─── Top Bar ─────────────────────────────────────────────────────────────────
 @Composable
-private fun FinTrackTopBar() {
+private fun FinTrackTopBar(onCerrarSesion: () -> Unit) {
+    var menuExpandido by remember { mutableStateOf(false) }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -221,16 +228,59 @@ private fun FinTrackTopBar() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        // Ícono menú (decorativo — funcionalidad futura)
-        IconButton(onClick = { /* TODO: abrir drawer */ }) {
-            Icon(
-                imageVector = Icons.Outlined.Menu,
-                contentDescription = "Menú",
-                tint = IconTint,
-                modifier = Modifier.size(24.dp)
-            )
-        }
+        Box {
+            IconButton(onClick = { menuExpandido = true }) {
+                Icon(
+                    imageVector = Icons.Outlined.Menu,
+                    contentDescription = "Menú",
+                    tint = IconTint,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
 
+            DropdownMenu(
+                expanded = menuExpandido,
+                onDismissRequest = { menuExpandido = false }
+            ) {
+                DropdownMenuItem(
+                    text = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text("👤", fontSize = 16.sp)
+                            Text(
+                                text = FirebaseAuth.getInstance()
+                                    .currentUser?.email ?: "",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextSecondary
+                            )
+                        }
+                    },
+                    onClick = {}
+                )
+                HorizontalDivider()
+                DropdownMenuItem(
+                    text = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text("🚪", fontSize = 16.sp)
+                            Text(
+                                text = "Cerrar sesión",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = ColorGasto
+                            )
+                        }
+                    },
+                    onClick = {
+                        menuExpandido = false
+                        onCerrarSesion()
+                    }
+                )
+            }
+        }
 
         Text(
             text = "FinTrack",
@@ -238,9 +288,7 @@ private fun FinTrackTopBar() {
             color = Color.White
         )
 
-
-        // Ícono notificaciones (decorativo — funcionalidad futura)
-        IconButton(onClick = { /* TODO: notificaciones */ }) {
+        IconButton(onClick = { }) {
             Icon(
                 imageVector = Icons.Outlined.Notifications,
                 contentDescription = "Notificaciones",
@@ -250,7 +298,6 @@ private fun FinTrackTopBar() {
         }
     }
 }
-
 
 // ─── Tarjeta saldo ────────────────────────────────────────────────────────────
 @Composable

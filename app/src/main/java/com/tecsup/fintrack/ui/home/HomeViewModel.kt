@@ -26,20 +26,21 @@ class HomeViewModel(
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     init {
-        cargarMovimientos()
+        // Inicia escucha de Firestore que mantiene Room sincronizado
+        repository.iniciarEscuchaFirestore()
+        // La UI observa Room (cache local) — cumple RF-27
+        observarMovimientos()
     }
 
-    private fun cargarMovimientos() {
+    private fun observarMovimientos() {
         viewModelScope.launch {
             repository.obtenerTodos().collect { lista ->
                 val ingresos = lista
                     .filter { it.tipo == TipoMovimiento.INGRESO }
                     .sumOf { it.monto }
-
                 val gastos = lista
                     .filter { it.tipo == TipoMovimiento.GASTO }
                     .sumOf { it.monto }
-
                 _uiState.value = HomeUiState(
                     movimientos = lista,
                     totalIngresos = ingresos,
@@ -49,5 +50,11 @@ class HomeViewModel(
                 )
             }
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        // Detiene la escucha de Firestore cuando el ViewModel se destruye
+        repository.detenerEscuchaFirestore()
     }
 }
